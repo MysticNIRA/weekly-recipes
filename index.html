@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--accent:#c0603a;--accent-ink:#fff;--line:#e6ddd2;--text:#3a332c;--muted:#7a7064;--ok:#4f804f;--soft:#f3ede4;--note:#fbf0e4;
+:root{--bg:#faf7f2;--card:#fff;--accent:#b14f22;--accent-ink:#fff;--line:#e6ddd2;--text:#3a332c;--muted:#7a7064;--ok:#4f804f;--soft:#f3ede4;--note:#fbf0e4;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#272320;--accent:#e07b53;--accent-ink:#1d1a17;--line:#3b352f;--text:#ece5dc;--muted:#a89d90;--ok:#86b886;--soft:#312c27;--note:#382c22;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1d1a17;--card:#272320;--accent:#e07b53;--accent-ink:#1d1a17;--line:#3b352f;--text:#ece5dc;--muted:#a89d90;--ok:#86b886;--soft:#312c27;--note:#382c22;color-scheme:dark}
@@ -121,6 +121,10 @@ details.ingr li{margin:3px 0}
 .screen-row-go{font-size:22px;color:var(--muted)}
 .settings-install{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .settings-note{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.theme-colors{flex-wrap:wrap}
+.color-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.color-swatch{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--swatch);cursor:pointer;padding:0;color:#fff;font-size:16px;font-weight:700}
+.color-swatch[aria-checked="true"]{border-color:var(--text);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--text)}
 .settings-row{display:flex;gap:10px;align-items:center;min-height:36px;margin-bottom:8px;font-size:15px}
 .settings-row input[type="checkbox"],.settings-row input[type="radio"]{width:18px;height:18px;flex-shrink:0}
 .settings-row select{max-width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font-size:14px}
@@ -360,6 +364,9 @@ body:has(.own-screen:not([hidden])) .wrap{max-width:980px}
         <h4>Text &amp; colors</h4>
         <label class="settings-row">Text size <select id="textSizeSel"></select></label>
         <label class="settings-row">Light or dark <select id="themeSel"></select></label>
+        <div class="settings-row theme-colors"><span id="themeColorLabel">Theme color: <strong id="themeColorName"></strong></span>
+          <div class="color-swatches" role="radiogroup" aria-labelledby="themeColorLabel" id="themeColorPicker"></div></div>
+        <p class="settings-note" id="themeColorNote" hidden>Colorblind colors are on below, so the theme color is paused. Set Colors to Standard to use it.</p>
         <label class="settings-row">Colors <select id="colorModeSel"></select></label>
         <label class="settings-row"><input type="checkbox" id="highContrastChk"> High contrast</label>
         <label class="settings-row"><input type="checkbox" id="readableFontChk"> Easier-to-read spacing</label>
@@ -613,9 +620,25 @@ function bindFavButtons(root,rerender){
 const TEXT_SIZES={normal:"Normal",large:"Large",xl:"Extra large"};
 const THEMES={system:"Match my device",light:"Light",dark:"Dark"};
 const COLOR_MODES={default:"Standard",rg:"Red-green friendly (protanopia, deuteranopia)",by:"Blue-yellow friendly (tritanopia)"};
+// Theme colors change the accent (buttons, highlights, timers), as [light, dark]. Every one keeps
+// at least 4.5:1 contrast with button text and the page, so all of them stay readable.
+const THEME_COLORS={
+  standard:{name:"Burnt orange",light:"#b14f22",dark:"#e07b53"},
+  red:{name:"Red",light:"#c62828",dark:"#f07070"},
+  orange:{name:"Orange",light:"#b35300",dark:"#f39a4a"},
+  yellow:{name:"Yellow",light:"#856500",dark:"#e8c14a"},
+  green:{name:"Green",light:"#2e7d32",dark:"#6cc070"},
+  blue:{name:"Blue",light:"#1f62c4",dark:"#6aa5f0"},
+  indigo:{name:"Indigo",light:"#434ab8",dark:"#9aa0f2"},
+  violet:{name:"Violet",light:"#7b3fb0",dark:"#c590ea"},
+  pink:{name:"Pink",light:"#c2185b",dark:"#f585b0"},
+  teal:{name:"Teal",light:"#00796b",dark:"#4fc3b0"},
+  brown:{name:"Brown",light:"#7a5230",dark:"#c9a07a"},
+  slate:{name:"Slate gray",light:"#4f5d6b",dark:"#a3b1bf"}
+};
 const SPEECH_RATES={"0.75":"Slower","1":"Normal","1.25":"Faster"};
 const DEFAULT_SETTINGS={skipTimers:false,cheapMode:false,changeEveryWeek:false,keepAwake:true,gatherFirst:true,checkIn:true,swaps:{},choices:{},addons:{},servings:{},scaleTipsHidden:[],myDiet:[],
-  textSize:"normal",theme:"system",colorMode:"default",highContrast:false,readableFont:false,reduceMotion:false,autoRead:false,speechRate:1,voice:""};
+  textSize:"normal",theme:"system",themeColor:"standard",colorMode:"default",highContrast:false,readableFont:false,reduceMotion:false,autoRead:false,speechRate:1,voice:""};
 let settings={...DEFAULT_SETTINGS};
 try{const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");if(s&&typeof s==="object")settings={...settings,...s}}catch(e){}
 settings.swaps=cleanSwapSettings(settings.swaps);
@@ -629,6 +652,7 @@ const oneOf=(value,choices,key)=>Object.hasOwn(choices,value)?value:DEFAULT_SETT
 settings.textSize=oneOf(settings.textSize,TEXT_SIZES,"textSize");
 settings.theme=oneOf(settings.theme,THEMES,"theme");
 settings.colorMode=oneOf(settings.colorMode,COLOR_MODES,"colorMode");
+settings.themeColor=oneOf(settings.themeColor,THEME_COLORS,"themeColor");
 settings.speechRate=+oneOf(String(settings.speechRate),SPEECH_RATES,"speechRate");
 for(const key of ["highContrast","readableFont","reduceMotion","autoRead","changeEveryWeek"])settings[key]=settings[key]===true;
 settings.gatherFirst=settings.gatherFirst!==false;
@@ -1294,7 +1318,7 @@ $("keepAwakeChk").onchange=e=>{settings.keepAwake=e.target.checked;saveSettings(
 /* [accent, ok] colors for each color mode. Red-green mode uses orange vs blue (the Okabe–Ito
    colorblind-safe pair); blue-yellow mode uses red vs teal. HC variants are for high contrast. */
 const MODE_COLORS={
-  default:{light:["#c0603a","#4f804f"],dark:["#e07b53","#86b886"],lightHC:["#9a3f1c","#2e5e2e"],darkHC:["#ff9a70","#a8e0a8"]},
+  default:{light:["#b14f22","#4f804f"],dark:["#e07b53","#86b886"],lightHC:["#9a3f1c","#2e5e2e"],darkHC:["#ff9a70","#a8e0a8"]},
   rg:{light:["#b34f00","#0072b2"],dark:["#f0a050","#56b4e9"],lightHC:["#8a3d00","#004f80"],darkHC:["#ffb870","#8fd0ff"]},
   by:{light:["#c0283c","#00756f"],dark:["#f06878","#4fc3b0"],lightHC:["#9c1b2e","#00544d"],darkHC:["#ff8a95","#7fe0d0"]}
 };
@@ -1312,7 +1336,10 @@ function applyLook(){
   root.toggleAttribute("data-readable",settings.readableFont);
   root.toggleAttribute("data-reduce-motion",settings.reduceMotion);
   Object.keys(HIGH_CONTRAST.light).forEach(k=>root.style.removeProperty(k));
-  const [accent,ok]=MODE_COLORS[settings.colorMode][theme+(settings.highContrast?"HC":"")];
+  let [accent,ok]=MODE_COLORS[settings.colorMode][theme+(settings.highContrast?"HC":"")];
+  // Colorblind modes pick their accent for safety, so a theme color only applies with Standard colors.
+  if(settings.colorMode==="default"&&settings.themeColor!=="standard")accent=THEME_COLORS[settings.themeColor][theme];
+  $("themeColorNote").hidden=settings.colorMode==="default";
   const vars={...(settings.highContrast?HIGH_CONTRAST[theme]:{}),"--accent":accent,"--ok":ok};
   for(const [k,v] of Object.entries(vars))root.style.setProperty(k,v);
 }
@@ -1333,6 +1360,20 @@ function bindLookControl(id,key){
 bindLookControl("textSizeSel","textSize");
 bindLookControl("themeSel","theme");
 bindLookControl("colorModeSel","colorMode");
+function renderThemeColors(){
+  const picker=$("themeColorPicker");
+  $("themeColorName").textContent=THEME_COLORS[settings.themeColor].name;
+  picker.innerHTML=Object.entries(THEME_COLORS).map(([id,color])=>{
+    const chosen=id===settings.themeColor;
+    return `<button type="button" class="color-swatch" role="radio" data-color="${id}" style="--swatch:${color.light}" aria-label="${color.name}" title="${color.name}" aria-checked="${chosen}">${chosen?"✓":""}</button>`;
+  }).join("");
+  picker.querySelectorAll("button").forEach(button=>button.onclick=()=>{
+    settings.themeColor=button.dataset.color;
+    saveSettings();applyLook();renderThemeColors();
+    picker.querySelector(`[data-color="${settings.themeColor}"]`).focus();
+  });
+}
+renderThemeColors();
 bindLookControl("highContrastChk","highContrast");
 bindLookControl("readableFontChk","readableFont");
 bindLookControl("reduceMotionChk","reduceMotion");
