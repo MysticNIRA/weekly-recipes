@@ -48,7 +48,7 @@ const RECIPES=[
   pantry:["pizza dough","flour","pizza sauce","mozzarella","pepperoni","olive oil"],
   ingredients:["450 g (1 lb) pizza dough, at room temperature","Flour, for dusting","½ cup (120 ml) pizza sauce","200 g (2 cups) shredded mozzarella","60 g (2 oz) pepperoni or other toppings","1 tbsp olive oil"],
   steps:[
-   {name:"Preheat the oven",desc:"Put a pizza stone (or an upside-down baking sheet) on the lowest rack and heat the oven to its highest setting, usually 500°F (260°C). A stone needs 30 min to heat through. Using a baking sheet? 15 min is enough, so press Done early. Leave the dough on the counter meanwhile.",min:30},
+   {name:"Preheat the oven",desc:"Put a pizza stone (or an upside-down baking sheet) on the lowest rack and heat the oven to its highest setting, usually 500°F (260°C). A stone needs 30 min to heat through. Using a baking sheet? 15 min is enough, so press Done, next step early. Leave the dough on the counter meanwhile.",min:30},
    {name:"Shape the dough",desc:"On a lightly floured surface, press the dough out from the center with your fingertips, then stretch or roll it into a 35 cm (14 in) round about 5 mm (¼ in) thick, leaving the edge slightly thicker. Move it onto a sheet of floured parchment.",min:5,timer:false},
    {name:"Add toppings",desc:"Spread ½ cup sauce evenly, leaving a 2 cm (¾ in) border. Scatter the mozzarella, then the toppings. Brush the border with 1 tbsp olive oil. Don't overload it, or the center stays soggy.",min:4,timer:false},
    {name:"Bake",desc:"Slide the pizza, parchment and all, onto the hot stone. Bake 10–12 min, until the crust is deep golden and the cheese bubbles with brown spots.",min:11},
@@ -308,7 +308,7 @@ const RECIPES=[
   pantry:["beef","pear","soy sauce","honey","brown sugar","sesame oil","garlic","ginger","onion","green onion","sesame seeds","rice","lettuce","kimchi"],
   ingredients:["700 g (1½ lb) ribeye or sirloin (or pre-sliced bulgogi beef)","Marinade: ½ Asian pear or 1 small apple (grated), 4 tbsp soy sauce, 1 tbsp honey, 1 tbsp brown sugar, 1 tbsp sesame oil, 4 garlic cloves (grated), 1 tsp grated fresh ginger, ¼ tsp black pepper","½ onion, thinly sliced","2 green onions, sliced","2 tbsp neutral oil","1 tsp toasted sesame seeds","Rice, lettuce leaves, and kimchi, to serve"],
   steps:[
-   {name:"Firm up the beef",desc:"Freeze the beef 25 min so it's firm enough to slice thin. Bought it pre-sliced? Press Done.",min:25,prep:true},
+   {name:"Firm up the beef",desc:"Freeze the beef 25 min so it's firm enough to slice thin. Bought it pre-sliced? Press Done, next step.",min:25,prep:true},
    {name:"Slice",desc:"Slice the beef across the grain as thin as you can, about 3 mm (⅛ in).",min:5,timer:false},
    {name:"Marinate",desc:"Mix the marinade in a bowl. Add the beef and onion and massage it in with your hands. Marinate 30 min (or up to overnight in the fridge). The pear's enzymes tenderize the meat, so don't go past 24 hours.",min:30,prep:true},
    {name:"Sear in batches",desc:"Heat the oil in a large skillet or cast iron over high heat until smoking. Spread the beef in a single layer, working in batches, and leave it 1–2 min until caramelized, then flip for 1 min. If you crowd the pan the meat boils and turns gray.",min:10,timer:false},

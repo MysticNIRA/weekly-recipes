@@ -65,6 +65,8 @@ h1{font-size:20px;margin:0}
 .scale-guide summary{font-weight:700;cursor:pointer;min-height:28px}
 .scale-guide[open] summary{margin-bottom:6px}
 .swapnote{background:var(--note);border-radius:6px;padding:8px 10px;font-size:13px;margin:0 0 14px}
+.confirm-inline{background:var(--note);border-radius:6px;padding:10px 12px;margin-top:8px}
+.confirm-inline p{margin:0 0 8px}
 .tour{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 /* Hidden always wins: a display rule (like the tour's display:flex) would otherwise keep it on screen. */
 [hidden]{display:none!important}
@@ -259,7 +261,8 @@ body:has(.own-screen:not([hidden])) .wrap{max-width:980px}
 .shop-item.got .shop-name,.shop-item.got .shop-amt{text-decoration:line-through;color:var(--muted)}
 .shop-add{display:flex;gap:8px;margin:14px 0 0}
 .shop-add input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-.new-list-label{margin:12px 0 0}
+.new-list-label{margin:0}
+.shop-new-list{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .new-list{margin:6px 0 14px}
 .shop-save{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .saved-lists{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
@@ -844,7 +847,7 @@ function addonListHtml(r,locked){
   return `<div style="margin:8px 0 4px">${base.addons.map(a=>`
     <label class="addon-row"><input type="checkbox" data-addon="${a.id}" ${on.includes(a.id)?"checked":""} ${locked?"disabled":""}>
       <span><strong>${a.label}</strong><span class="addon-meta">${[addonMeta(base,a),a.about].filter(Boolean).join(" · ")}</span></span></label>`).join("")}</div>
-    ${locked?`<p class="recipe-sub" style="margin:4px 0 8px">Your options are set once you start cooking. Press <strong>Start over</strong> at the end to change them.</p>`:""}`;
+    ${locked?`<p class="recipe-sub" style="margin:4px 0 8px">Your options are set once you start cooking. You can change them after you finish.</p>`:""}`;
 }
 // Options can change while gathering (or, with that step turned off, before step 1 begins).
 const addonsLocked=r=>!gathering&&(settings.gatherFirst||stepIdx>0||running||phase!=="task"||secLeft!==stepMin(r,0)*60);
@@ -1202,7 +1205,7 @@ function buildSwapsScreen(){
   $("swapsPanel").innerHTML=`
     <div class="screen-top">
       <button class="link screen-back" id="swapsBack" hidden aria-label="Back to all swaps">←</button>
-      <h3 id="swapsTitle" tabindex="-1">Ingredient swaps</h3>
+      <h3 id="swapsTitle" tabindex="-1">Swaps</h3>
       <button class="btn secondary" id="swapsClose">Close</button>
     </div>
     <input type="search" class="swap-search" id="swapSearch" placeholder="Find an ingredient, e.g. chicken" aria-label="Find an ingredient to swap" autocomplete="off">
@@ -1268,7 +1271,7 @@ function renderSwapsBody(){
   }
   markCurrentRow($("swapsPanel"),query?"":swapsPage);
   showMenuOrPage("swapsMenu","swapsBack",showPage);
-  $("swapsTitle").textContent=showPage&&!twoColumnScreens.matches&&!query?SWAP_CATEGORIES.find(c=>c[0]===swapsPage)[1]:"Ingredient swaps";
+  $("swapsTitle").textContent=showPage&&!twoColumnScreens.matches&&!query?SWAP_CATEGORIES.find(c=>c[0]===swapsPage)[1]:"Swaps";
   const page=$("swapsPage");
   page.hidden=!showPage;
   // Re-drawing the page would drop keyboard focus, so put it back on the same control.
@@ -1515,9 +1518,19 @@ function checkInTick(){
   const r=cur(),over=(Date.now()-stepStartedAt)/1000-stepMin(r,stepIdx)*60;
   if(over<120+checkIns*300)return;
   checkIns++;softChime();renderRecipe();
-  if(settings.autoRead)speak(`Still on ${r.steps[stepIdx].name}? Press Mark done when you're finished.`);
+  if(settings.autoRead)speak(`Still on ${r.steps[stepIdx].name}? Press ${DONE_LABEL} when you're finished.`);
 }
-const checkInHtml=r=>checkIns?`<p class="checkin-note" role="status">Still on this step? It usually takes about ${stepMin(r,stepIdx)} min. Tap <strong>Mark done</strong> when you're finished, or take your time.</p>`:"";
+const checkInHtml=r=>checkIns?`<p class="checkin-note" role="status">Still on this step? It usually takes about ${stepMin(r,stepIdx)} min. Press <strong>${DONE_LABEL}</strong> when you're finished, or take your time.</p>`:"";
+// The one name for finishing a step, used on the button and in every hint that mentions it.
+const DONE_LABEL="Done, next step";
+// What a step says (its name, description, chosen option, and notes), the same with or without a timer.
+const stepBodyHtml=(r,st)=>`
+          ${st.addon?`<span class="addon-step">Your option: ${st.addon}</span>`:""}
+          ${st.prep?`<span class="addon-step">Prep ahead${st.overnight?": the night before":""}</span>`:""}
+          <div class="step-name">${st.name}</div>
+          <p class="step-desc">${st.desc}</p>
+          ${st.by?`<p class="step-choice">${stepChoiceText(r,st)} (${stepMin(r,stepIdx)} min). Change it below.</p>`:""}
+          ${stepNotesHtml(st)}`;
 
 // Short timers for times a step repeats, like "3 min per side" or frying "in batches ... 4–5 min".
 // Ranges use the shorter time, so the cook checks before anything burns.
@@ -1608,7 +1621,7 @@ function renderDays(){
   const ahead=daysShownFrom>thisWeek,more=daysShownFrom+7<DAYS_AHEAD;
   const nextText=!ahead&&TODAY>=5?"Planning ahead? Next week →":"Next week →";
   const el=$("days");
-  el.innerHTML=`<div class="days-head"><p class="days-hint">Tap a day to see its meal or change it.</p></div>
+  el.innerHTML=`<div class="days-head"><p class="days-hint">Press a day to see its meal or change it.</p></div>
     <div class="days-list">${rows.join("")}</div>
     <div class="days-nav">${ahead?`<button class="link" id="daysEarlier">← ${daysShownFrom===thisWeek+7?"This week":"Previous week"}</button>`:"<span></span>"}
       ${more?`<button class="link" id="daysLater">${nextText}</button>`:""}</div>`;
@@ -1770,8 +1783,10 @@ function renderRecipe(){
   }else if(stepIdx>=r.steps.length){
     card.innerHTML=top+(r.steps.length?`<p class="done-label">All steps done.</p><p class="done-note">${wrapUpText(r)}</p>`
       :`<p class="done-label">This recipe is just an ingredient list.</p><p class="done-note">Cook it your way. When you're done, put ingredients away and set your dishes aside to wash. Enjoy your meal!</p>`)
-      +rateHtml(r)+`<button class="btn" id="againBtn">Start over</button>`;
-    $("againBtn").onclick=()=>initDay(dayOffset);
+      +rateHtml(r)+`<div class="controls"><button class="btn big" id="finishedBtn">← Back to the week</button><button class="btn secondary" id="againBtn">Cook it again</button></div>`;
+    // Both reset the day, so the week's button says Cook today's meal again instead of Continue cooking.
+    $("finishedBtn").onclick=()=>initDay(dayOffset);
+    $("againBtn").onclick=()=>{initDay(dayOffset);startCooking()};
     bindRate(r,()=>{renderRecipe();renderDays()});
   }else{
     const st=r.steps[stepIdx];
@@ -1779,33 +1794,21 @@ function renderRecipe(){
     if(settings.skipTimers||st.timer===false){
       card.innerHTML=top+`
         <div class="progress"><span>Step ${stepIdx+1} of ${r.steps.length} · ${st.prep?`prep ahead · ${stepPrepText(st)}`:stepMin(r,stepIdx)?`about ${stepMin(r,stepIdx)} min${settings.skipTimers?"":" · no timer needed"}`:"no timer"}</span>${settings.skipTimers?"":`<span id="leftTxt">${progressText()}</span>`}</div>
-        <div class="step-box">
-          ${st.addon?`<span class="addon-step">Your option: ${st.addon}</span>`:""}
-          ${st.prep?`<span class="addon-step">Prep ahead${st.overnight?": the night before":""}</span>`:""}
-          <div class="step-name">${st.name}</div>
-          <p class="step-desc">${st.desc}</p>
-          ${st.by?`<p class="step-choice">${stepChoiceText(r,st)} (${stepMin(r,stepIdx)} min). Change it below.</p>`:""}
-          ${stepNotesHtml(st)}
+        <div class="step-box">${stepBodyHtml(r,st)}
           ${checkInHtml(r)}
-          <div class="controls"><button class="btn" id="skipBtn">Mark done, next step</button>${quickTimerHtml(st)}${readButtonHtml("readStepBtn","Read step")}</div>
+          <div class="controls"><button class="btn" id="skipBtn">${DONE_LABEL}</button>${quickTimerHtml(st)}${readButtonHtml("readStepBtn","Read step")}</div>
         </div>`;
       $("skipBtn").onclick=completeStep;
     }else{
       card.innerHTML=top+`
         <div class="progress"><span>Step ${stepIdx+1} of ${r.steps.length} · ${st.prep?"prep ahead · ":""}${stepMin(r,stepIdx)} min</span><span id="leftTxt">${progressText()}</span></div>
         <div class="bar"><span id="barFill" style="width:${progressPct()}%"></span></div>
-        <div class="step-box">
-          ${st.addon?`<span class="addon-step">Your option: ${st.addon}</span>`:""}
-          ${st.prep?`<span class="addon-step">Prep ahead${st.overnight?": the night before":""}</span>`:""}
-          <div class="step-name">${st.name}</div>
-          <p class="step-desc">${st.desc}</p>
-          ${st.by?`<p class="step-choice">${stepChoiceText(r,st)} (${stepMin(r,stepIdx)} min). Change it below.</p>`:""}
-          ${stepNotesHtml(st)}
+        <div class="step-box">${stepBodyHtml(r,st)}
           <div class="timer ${phase==="grace"?"grace":""}" id="timerDisp" aria-live="off">${fmt(secLeft)}</div>
-          ${phase==="grace"?`<p class="grace-note">Time's up. Take up to 2 more minutes if you need them, then press Done. The next step starts on its own when this runs out.</p>`:""}
+          ${phase==="grace"?`<p class="grace-note">Time's up. Take up to 2 more minutes if you need them, then press <strong>${DONE_LABEL}</strong>. The next step starts on its own when this runs out.</p>`:""}
           <div class="controls">
             <button class="btn" id="startBtn">${running?"Pause":(secLeft===stepMin(r,stepIdx)*60&&phase==="task"?"Start timer":"Resume")}</button>
-            <button class="btn secondary" id="skipBtn">Done, next step</button>
+            <button class="btn secondary" id="skipBtn">${DONE_LABEL}</button>
             <button class="btn secondary" id="resetBtn">Reset timer</button>
             ${quickTimerHtml(st)}
             ${readButtonHtml("readStepBtn","Read step")}
@@ -1895,7 +1898,7 @@ function tick(){
   if(left<0){
     if(phase==="task"){
       phase="grace";endsAt+=120*1000;secLeft=Math.max(0,secondsUntil(endsAt));beep();renderRecipe();
-      if(settings.autoRead)speak("Time's up. Take up to 2 more minutes if you need them, then press Done.");
+      if(settings.autoRead)speak(`Time's up. Take up to 2 more minutes if you need them, then press ${DONE_LABEL}.`);
       return;
     }
     else{completeStep();return}
@@ -2098,9 +2101,9 @@ function renderList(){
   const d=cat.day,L=$("list"),plan=planArr();
   if(!withMissing.length){
     const msg=cat.show==="fav"&&!favorites.size
-      ?"No favorites yet. Tap ♡ Favorite on any recipe to save it here."
-      :cat.show==="liked"&&!cookHistory.some(e=>e.rating==="up")?"Nothing marked 👍 yet. When you finish a recipe, tap 👍 Make again on the last screen and it shows up here."
-      :cat.show==="mine"&&!RECIPES.some(r=>r.mine)?"No recipes of your own yet. Make one in the My recipes tab, or press Copy and edit on any recipe here."
+      ?"No favorites yet. Press ♡ Favorite on any recipe to save it here."
+      :cat.show==="liked"&&!cookHistory.some(e=>e.rating==="up")?"Nothing marked 👍 yet. When you finish a recipe, press 👍 Make again on the last screen and it shows up here."
+      :cat.show==="mine"&&!RECIPES.some(r=>r.mine)?"No recipes of your own yet. Make one in the My recipes tab, or press Make a copy on any recipe here."
       :"No recipes match. Try a different word, or loosen the meal, dish type, diet, cuisine, cost, calorie, time, or prep filters.";
     L.innerHTML=`<div class="empty">${msg}</div>`;return;
   }
@@ -2131,8 +2134,8 @@ function renderList(){
         ${d===null?"":`<button class="btn" data-id="${r.id}" ${already?"disabled":""}>${already?`Already on ${cookOnText(d)}`:`Add to ${cookOnText(d)}`}</button>`}
         <button class="btn${d===null?"":" secondary"}" data-add="${r.id}">${d===null?"Add to plan":"Another day…"}</button>
         ${favButtonHtml(r)}
-        ${r.mine?`<button class="btn secondary" data-edit="${r.id}">Edit</button>`:""}
-        <button class="btn secondary" data-copy="${r.id}">Copy and edit</button>
+        ${r.mine?`<button class="btn secondary" data-edit="${r.id}">Edit recipe</button>`:""}
+        <button class="btn secondary" data-copy="${r.id}">Make a copy</button>
       </div>
     </article>`;
   }).join("");
@@ -2187,7 +2190,7 @@ function renderDayPicker(){
   }
   const ahead=picker.weekFrom>thisWeek,more=picker.weekFrom+7<DAYS_AHEAD;
   $("pickerBox").innerHTML=`<h2 id="pickerTitle">Add ${r.title} to…</h2>
-    <p class="recipe-sub">Tap a day. ${settings.changeEveryWeek?"It replaces that day's meal every week.":"It replaces that day's meal for that date only."}</p>
+    <p class="recipe-sub">Press a day. ${settings.changeEveryWeek?"It replaces that day's meal every week.":"It replaces that day's meal for that date only."}</p>
     <div class="days-list">${rows.join("")}</div>
     <div class="days-nav">${ahead?`<button class="link" id="pickerEarlier">← ${picker.weekFrom===thisWeek+7?"This week":"Previous week"}</button>`:"<span></span>"}
       ${more?`<button class="link" id="pickerLater">Next week →</button>`:""}</div>
@@ -2197,7 +2200,7 @@ function renderDayPicker(){
   if(more)$("pickerLater").onclick=()=>{picker.weekFrom+=7;renderDayPicker()};
   $("pickerClose").onclick=closeDayPicker;
 }
-// Puts the recipe on the day and stays in All recipes, with a moment to undo it.
+// Puts the recipe on the day and stays on the screen you were on, with a moment to undo it.
 function addToDay(offset){
   const title=byId[picker.id].title;
   const before={everyWeek:{...overrides},dates:{...dateChanges}};
@@ -2226,6 +2229,21 @@ function showToast(text,undo){
   el.hidden=false;
   if(undo)$("toastUndo").onclick=()=>{undo();el.hidden=true};
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},6000);
+}
+// A gentle "are you sure?" that takes the place of a row of buttons, right where the cook tapped,
+// so it can't be missed. Keep it puts the buttons back; the yes button runs onYes.
+function confirmInPlace(button,questionHtml,yesText,onYes){
+  document.querySelectorAll(".confirm-inline [data-keep]").forEach(b=>b.click());
+  const row=button.closest(".controls")||button;
+  const box=document.createElement("div");
+  box.className="confirm-inline";box.setAttribute("role","group");
+  box.innerHTML=`<p>${questionHtml}</p><div class="controls"><button class="btn" data-yes>${yesText}</button><button class="btn secondary" data-keep>Keep it</button></div>`;
+  row.hidden=true;row.after(box);
+  const close=()=>{box.remove();row.hidden=false};
+  box.querySelector("[data-keep]").onclick=()=>{close();button.focus()};
+  box.querySelector("[data-yes]").onclick=()=>{close();onYes()};
+  box.onkeydown=e=>{if(e.key==="Escape")box.querySelector("[data-keep]").click()};
+  box.querySelector("[data-keep]").focus();
 }
 /* ---------- shopping list ---------- */
 // Builds one combined list from the planned recipes. Each ingredient line is split into single
@@ -2361,6 +2379,14 @@ function shopItemHtml(item,had){
     <button class="btn secondary" data-have="${key}">Have it</button>
   </div>`;
 }
+// The next 7 days, starting today and dated like the week screen, so "Mon" is never a different
+// Monday from the one the week shows. A tick is stored by weekday, as before.
+function shopDayRowsHtml(plan){
+  return DAYS.map((_,offset)=>{
+    const weekday=(TODAY+offset)%7,title=byId[plan[weekday]].title;
+    return `<label title="${title}"><input type="checkbox" data-day="${weekday}" ${shop.days.includes(weekday)?"checked":""}> ${offset===0?"Today · ":""}${shortDateText(offset)}: ${title}</label>`;
+  }).join("");
+}
 function renderShop(){
   if(openListId&&savedList(openListId))return renderSavedList();
   openListId=null;
@@ -2375,12 +2401,10 @@ function renderShop(){
     .filter(([,fromRecipes,own])=>fromRecipes.length||own.length);
   el.innerHTML=`<div class="card">
     <div class="rhead"><h2 class="recipe-title">Shopping list</h2><button class="link" id="listTourBtn">How do lists work?</button></div>
-    <p class="recipe-sub">Everything you need for the days you pick, added up across recipes. Tap <strong>Have it</strong> for things already in your kitchen, and add anything else you need at the bottom.</p>
+    <p class="recipe-sub">Everything you need for the days you pick, added up across recipes. Press <strong>Have it</strong> for things already in your kitchen, and add anything else you need at the bottom.</p>
     ${shopNotice?`<p class="swapnote" role="status">${shopNotice}</p>`:""}
-    <p class="recipe-sub new-list-label">Need a list that isn't for these meals?</p>
-    ${newListFormHtml()}
     <div class="shop-days" id="shopDays" role="group" aria-label="Days to shop for">
-      ${DAYS.map((d,i)=>`<label title="${byId[plan[i]].title}"><input type="checkbox" data-day="${i}" ${shop.days.includes(i)?"checked":""}> ${d}: ${byId[plan[i]].title}</label>`).join("")}
+      ${shopDayRowsHtml(plan)}
     </div>
     ${total?`<div class="shop-summary">
       <span><strong>${got} of ${total}</strong> in your cart${shop.days.length?` · about $${cost.toFixed(2)} for these meals (rough estimate)`:""}</span>
@@ -2391,12 +2415,16 @@ function renderShop(){
     ${sections.map(([title,fromRecipes,own])=>`<section class="shop-section"><h3>${title}</h3>${fromRecipes.map(i=>shopItemHtml(i,false)).join("")}${own.map(x=>listRowHtml(x,shop.checked.includes(x.key),"data-check","data-extra-remove")).join("")}</section>`).join("")}
     ${addItemFormHtml("addExtraForm")}
     ${had.length?`<details class="ingr" id="haveBox" style="margin-top:16px" ${haveOpen?"open":""}><summary>Already have (${had.length})</summary>
-      <p class="recipe-sub" style="margin:6px 0 4px">These stay here every week until you tap Need it. Glance over them before you shop.</p>
+      <p class="recipe-sub" style="margin:6px 0 4px">These stay here every week until you press Need it. Glance over them before you shop.</p>
       ${had.map(i=>shopItemHtml(i,true)).join("")}</details>`:""}
     ${total?`<div class="shop-save my-editor">
       <label class="my-field">Save a copy of this list as<input type="text" id="saveListName" maxlength="${LIST_LIMITS.name}" value="${escapeHtml(weekLabel())}"></label>
       <div class="controls" style="margin-top:8px"><button class="btn" id="saveListBtn">Save this list</button><button class="btn secondary" id="copyListBtn">Copy as text</button></div>
     </div>`:""}
+    <div class="shop-new-list">
+      <p class="recipe-sub new-list-label">Need a list that isn't for these meals?</p>
+      ${newListFormHtml()}
+    </div>
     ${savedListsHtml()}
   </div>`;
   bindNewListForm();

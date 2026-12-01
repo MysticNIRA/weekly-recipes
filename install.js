@@ -8,8 +8,8 @@ const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platfo
 const isAndroid=()=>/android/i.test(navigator.userAgent);
 function installHelpHtml(){
   if(isInstalled())return `<p class="settings-note" style="margin-left:0">You're using the installed app. It opens without internet too.</p>`;
-  const steps=isIOS()?`In Safari, tap the <strong>Share</strong> button (a square with an arrow), then <strong>Add to Home Screen</strong>. The installed app keeps its own saved data, separate from Safari, so install it before you save much. Installed, it also keeps your data even when you don't open it for a while.`
-    :isAndroid()?`In Chrome, tap <strong>⋮</strong>, then <strong>Install app</strong> (or <strong>Add to Home screen</strong>). Your saved recipes and lists come with it.`
+  const steps=isIOS()?`In Safari, press the <strong>Share</strong> button (a square with an arrow), then <strong>Add to Home Screen</strong>. The installed app keeps its own saved data, separate from Safari, so install it before you save much. Installed, it also keeps your data even when you don't open it for a while.`
+    :isAndroid()?`In Chrome, press <strong>⋮</strong>, then <strong>Install app</strong> (or <strong>Add to Home screen</strong>). Your saved recipes and lists come with it.`
     :`In Chrome or Edge, click the install icon at the right end of the address bar, or open the browser menu and choose <strong>Install Weekly Recipes</strong>.`;
   return `${installPrompt?`<button class="btn" id="installBtn">Install the app</button>`:""}
     <p class="settings-note" style="margin-left:0">${steps} It then opens full screen with its own icon and works without internet.</p>`;

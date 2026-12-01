@@ -110,7 +110,7 @@ RECIPES.push(
   pantry:["beef","onion","green pepper","provolone","hoagie rolls","oil","salt","pepper"],
   ingredients:["680 g (1½ lb) ribeye or sirloin steak (halal-certified to keep it halal)","2 tbsp oil, divided","1 large onion, thinly sliced","1 green bell pepper, thinly sliced (optional)","¾ tsp salt","½ tsp pepper","8 slices provolone or American cheese","4 hoagie rolls, split"],
   steps:[
-   {name:"Firm up the beef",desc:"Freeze the steak so it's firm enough to shave thin. Bought shaved steak? Press Done.",min:25,prep:true},
+   {name:"Firm up the beef",desc:"Freeze the steak so it's firm enough to shave thin. Bought shaved steak? Press Done, next step.",min:25,prep:true},
    {name:"Slice",desc:"Slice the beef across the grain as thin as you can.",min:5,timer:false},
    {name:"Cook the onions",desc:"Heat 1 tbsp oil in a large skillet over medium heat. Cook the onion and pepper with a pinch of salt until soft and golden. Move them to a plate.",min:10},
    {name:"Sear the beef",desc:"Turn the heat to high and add the rest of the oil. Spread the beef in the pan, season with salt and pepper, and cook, chopping it up with two spatulas, until browned with no pink left, 2–3 min.",min:3,timer:false},

@@ -66,7 +66,7 @@ function saveCurrentList(name){
   const list={id:newListKey("list-"),name:listText(name,LIST_LIMITS.name)||weekLabel(),created:Date.now(),items:currentRows(),
     recipes:[...shop.days].sort().map(d=>({day:d,id:plan[d],title:plainText(byId[plan[d]].title)})),cost:cost>0?Math.round(cost*100)/100:null};
   savedLists.unshift(list);saveSavedLists();
-  shopNotice=`Saved <strong>${escapeHtml(list.name)}</strong>. It's under Saved lists below.`;
+  shopNotice=`Saved ✓ <strong>${escapeHtml(list.name)}</strong> is under Saved lists below.`;
 }
 // An empty list of the cook's own, not tied to any recipes ("Dollar store"). Returns it, or null when full.
 function createBlankList(name){
@@ -171,7 +171,7 @@ function renderSavedList(){
   shopNotice="";
   const changed=()=>{saveSavedLists();renderShop()};
   $("backToShopBtn").onclick=()=>{openListId=null;renderShop()};
-  $("listNameInput").onchange=e=>{list.name=listText(e.target.value,LIST_LIMITS.name)||list.name;saveSavedLists();shopNotice="Name saved.";renderShop()};
+  $("listNameInput").onchange=e=>{list.name=listText(e.target.value,LIST_LIMITS.name)||list.name;saveSavedLists();shopNotice="Name saved ✓";renderShop()};
   el.querySelectorAll("input[data-list-check]").forEach(c=>c.onchange=()=>{
     const item=list.items.find(i=>i.key===c.dataset.listCheck);if(item)item.checked=c.checked;changed();
   });
@@ -183,17 +183,25 @@ function renderSavedList(){
   $("copySavedBtn").onclick=()=>copyListText(listAsText(list.name,list.items,SHOP_ORDER));
   if(got)$("clearSavedChecksBtn").onclick=()=>{list.items.forEach(i=>i.checked=false);changed()};
   $("deleteListBtn").onclick=()=>{
-    if(!confirm(`Delete ${list.name}? This can't be undone.`))return;
-    savedLists=savedLists.filter(l=>l.id!==list.id);saveSavedLists();
-    openListId=null;shopNotice=`Deleted ${escapeHtml(list.name)}.`;renderShop();
+    const name=escapeHtml(list.name);
+    confirmInPlace($("deleteListBtn"),`Delete <strong>${name}</strong>? You can undo it right after.`,"Yes, delete",()=>{
+      const index=savedLists.indexOf(list);
+      savedLists=savedLists.filter(l=>l.id!==list.id);saveSavedLists();
+      openListId=null;renderShop();
+      showToast(`Deleted ${name}`,()=>{
+        savedLists.splice(index,0,list);saveSavedLists();
+        if(view==="shop")renderShop();
+      });
+    });
   };
-  if(list.recipes.length)$("planAgainBtn").onclick=()=>planListAgain(list);
+  if(list.recipes.length)$("planAgainBtn").onclick=()=>{
+    const days=list.recipes.map(r=>DAYS[r.day]).join(", ");
+    confirmInPlace($("planAgainBtn"),`Put these recipes back on ${days}? This replaces what's planned on those days.`,"Yes, plan them",()=>planListAgain(list,days));
+  };
 }
 // Puts a saved list's recipes back on their weekdays in the next 7 days (or every week, as
 // Settings says). Recipes since deleted are skipped and named.
-function planListAgain(list){
-  const days=list.recipes.map(r=>DAYS[r.day]).join(", ");
-  if(!confirm(`Put these recipes back on ${days}? This replaces what's planned on those days.`))return;
+function planListAgain(list,days){
   const shownBefore=recipeIdOn(dayOffset),missing=[];
   for(const r of list.recipes){
     if(!byId[r.id])missing.push(r.title);

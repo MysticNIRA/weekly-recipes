@@ -78,7 +78,7 @@ function copyRecipe(id){
   startMyRecipe(dataFromRecipe(r),`Copied from ${r.title}. Change anything you like, then press Save recipe.${r.choose?" Step times use the cooking choice you last picked.":""}`);
 }
 function editRecipe(id){editingId=id;triedSave=false;mineNotice="";setView("mine");window.scrollTo(0,0)}
-// "Edit" and "Copy and edit" buttons on the recipe card and in All recipes.
+// "Edit recipe" and "Make a copy" buttons on the recipe card, in All recipes, and in My recipes.
 function bindEditButtons(root){
   root.querySelectorAll("button[data-edit]").forEach(b=>b.onclick=()=>editRecipe(b.dataset.edit));
   root.querySelectorAll("button[data-copy]").forEach(b=>b.onclick=()=>copyRecipe(b.dataset.copy));
@@ -99,9 +99,9 @@ function myItemHtml(e){
     <p class="meta">${[`${ingredientCount} ingredient${ingredientCount===1?"":"s"}`,stepCount?`${stepCount} step${stepCount===1?"":"s"}`:"no steps",when&&`edited ${when}`].filter(Boolean).join(" · ")}</p>
     ${broken?`<p class="my-error">Missing a name or ingredients. The last complete version is still used in your plan until you fix it.</p>`:""}
     <div class="controls">
-      ${e.finished?`<button class="btn" data-my-edit="${e.id}">Edit</button>${byId[e.id]?`<button class="btn secondary" data-my-plan="${e.id}">Plan it</button>`:""}`
+      ${e.finished?`<button class="btn" data-my-edit="${e.id}">Edit recipe</button>${byId[e.id]?`<button class="btn secondary" data-add="${e.id}">Add to plan</button>`:""}`
         :`<button class="btn" data-my-edit="${e.id}">Continue</button>`}
-      <button class="btn secondary" data-copy="${e.id}">Copy</button>
+      <button class="btn secondary" data-copy="${e.id}">Make a copy</button>
       ${e.finished?`<button class="btn secondary" data-my-export="${e.id}">Share as file</button>`:""}
       <button class="btn secondary" data-my-delete="${e.id}">Delete</button>
     </div>
@@ -124,8 +124,8 @@ function renderMyList(){
       <input type="file" id="importMyFile" accept=".json,application/json" hidden>
     </div>
     ${drafts.length?`<h3 class="my-head">Unfinished drafts</h3><p class="recipe-sub">Saved for later. Press Continue to pick up where you left off.</p>${byNewest(drafts).map(myItemHtml).join("")}`:""}
-    ${saved.length?`<h3 class="my-head">Saved recipes</h3><p class="recipe-sub">These are in All recipes too, where you can put them on any day.</p>${byNewest(saved).map(myItemHtml).join("")}`:""}
-    ${myEntries.length?"":`<div class="empty">No recipes of your own yet. Press <strong>New recipe</strong> to write one, or press <strong>Copy and edit</strong> on any recipe in All recipes to start from it.</div>`}
+    ${saved.length?`<h3 class="my-head">Saved recipes</h3><p class="recipe-sub">These are in All recipes too. Press Add to plan to put one on a day.</p>${byNewest(saved).map(myItemHtml).join("")}`:""}
+    ${myEntries.length?"":`<div class="empty">No recipes of your own yet. Press <strong>New recipe</strong> to write one, or press <strong>Make a copy</strong> on any recipe in All recipes to start from it.</div>`}
     ${historyListHtml()}
   </div>`;
   mineNotice="";
@@ -136,21 +136,35 @@ function renderMyList(){
   bindEditButtons(el);
   bindHistoryList(el,renderMine);
   el.querySelectorAll("button[data-my-edit]").forEach(b=>b.onclick=()=>editRecipe(b.dataset.myEdit));
-  el.querySelectorAll("button[data-my-plan]").forEach(b=>b.onclick=()=>{
-    Object.assign(cat,{q:"",show:"mine",diet:"",meal:"",type:"",cuisine:"",max:0,maxCost:0,maxCal:0,prep:"",pantry:""});
-    setView("cat");
-  });
+  el.querySelectorAll("button[data-add]").forEach(b=>b.onclick=()=>openDayPicker(b.dataset.add,b));
   el.querySelectorAll("button[data-my-export]").forEach(b=>b.onclick=()=>{
     const e=myEntry(b.dataset.myExport);
     exportMyRecipes([e],(e.data.title.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"recipe")+".json");
   });
-  el.querySelectorAll("button[data-my-delete]").forEach(b=>b.onclick=()=>deleteMyRecipe(b.dataset.myDelete));
+  el.querySelectorAll("button[data-my-delete]").forEach(b=>b.onclick=()=>deleteMyRecipe(b.dataset.myDelete,b));
 }
-function deleteMyRecipe(id){
-  const e=myEntry(id),name=e.data.title.trim()||"this untitled recipe";
-  if(!confirm(`Delete ${name}? This can't be undone.${byId[id]&&planArr().includes(id)?" Days that use it go back to their planned recipe.":""}`))return;
-  forgetMyRecipe(id);
-  editingId=null;mineNotice=`Deleted ${escapeHtml(name)}.`;renderMine();
+// Asks right where Delete was pressed, then deletes with a moment to undo it.
+function deleteMyRecipe(id,button){
+  const e=myEntry(id),name=escapeHtml(e.data.title.trim()||"Untitled recipe");
+  const planned=byId[id]&&planArr().includes(id)?" Days it's planned on go back to their usual meal.":"";
+  confirmInPlace(button,`Delete <strong>${name}</strong>?${planned} You can undo it right after.`,"Yes, delete",()=>{
+    const before={index:myEntries.indexOf(e),addons:settings.addons[id],servings:settings.servings[id],
+      choices:Object.entries(settings.choices).filter(([key])=>key.startsWith(id+".")),
+      everyWeek:{...overrides},dates:{...dateChanges},favorite:favorites.has(id)};
+    forgetMyRecipe(id);
+    editingId=null;renderMine();
+    // Undo also puts the recipe back on the days it was planned and in favorites, which deleting cleared.
+    showToast(`Deleted ${name}`,()=>{
+      myEntries.splice(before.index,0,e);
+      if(before.addons!==undefined)settings.addons[id]=before.addons;
+      if(before.servings!==undefined)settings.servings[id]=before.servings;
+      for(const [key,value] of before.choices)settings.choices[key]=value;
+      overrides=before.everyWeek;dateChanges=before.dates;saveOverrides();saveDateChanges();
+      if(before.favorite){favorites.add(id);saveFavorites()}
+      saveSettings();persistMine();syncMyRecipes();
+      if(view==="mine")renderMine();else if(view==="cat")renderList();
+    });
+  });
 }
 
 /* ---------- export and import ---------- */
@@ -230,7 +244,7 @@ function renderMyEditor(){
   const e=myEntry(editingId),d=e.data;
   const el=$("mineView");
   el.innerHTML=`<div class="card my-editor">
-    <div class="rhead"><h2 class="recipe-title">${e.finished?"Edit recipe":"New recipe"}</h2><span class="recipe-sub" id="mySaveState" role="status">Saved</span></div>
+    <div class="rhead"><h2 class="recipe-title">${e.finished?"Edit recipe":"New recipe"}</h2><span class="recipe-sub" id="mySaveState" role="status">Saved ✓</span></div>
     <p class="recipe-sub">Only the name and ingredients are needed. Fill in as much or as little else as you like. Everything saves as you type, so you can leave and finish later.</p>
     ${mineNotice?`<p class="swapnote" role="status">${mineNotice}</p>`:""}
     <label class="my-field">Recipe name<input type="text" id="myTitle" maxlength="${MY_LIMITS.title}" value="${fieldValue(d.title)}" placeholder="e.g. Grandma's rice and beans"></label>
@@ -279,7 +293,7 @@ function renderMyEditor(){
 
     <p class="my-error" id="myBrokenNote"></p>
     <div class="controls my-actions">
-      ${e.finished?`<button class="btn" id="myDone">Done</button>`
+      ${e.finished?`<button class="btn" id="myDone">Done editing</button>`
         :`<button class="btn" id="mySave">Save recipe</button><button class="btn secondary" id="myLater">Save for later</button>`}
       <button class="btn secondary" id="myDelete">Delete recipe</button>
     </div>
@@ -316,7 +330,7 @@ function editorChanged(e){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
     storeEditor(e);
-    const s=$("mySaveState");if(s)s.textContent="Saved";
+    const s=$("mySaveState");if(s)s.textContent="Saved ✓";
     updateEditorHints(e);
     if(e.finished){clearTimeout(syncTimer);syncTimer=setTimeout(syncMyRecipes,600)}
   },300);
@@ -391,7 +405,7 @@ function bindMyEditor(e){
     const wasFinished=e.finished;
     e.finished=true;e.good=e.data;persistMine();syncMyRecipes();
     editingId=null;
-    mineNotice=`${wasFinished?"Saved your changes to":"Saved!"} <strong>${escapeHtml(e.data.title.trim())}</strong>${wasFinished?".":" is now in All recipes."} Press <strong>Plan it</strong> to put it on a day.`;
+    mineNotice=`Saved ✓ <strong>${escapeHtml(e.data.title.trim())}</strong> ${wasFinished?"is updated":"is now"} in All recipes. Press <strong>Add to plan</strong> to put it on a day.`;
     renderMine();window.scrollTo(0,0);
   };
   if(e.finished)$("myDone").onclick=finish;
@@ -399,9 +413,9 @@ function bindMyEditor(e){
     $("mySave").onclick=finish;
     $("myLater").onclick=()=>{
       flushEditor(e);editingId=null;
-      mineNotice=isEmptyDraft(e)?"":`Saved <strong>${escapeHtml(e.data.title.trim()||"your recipe")}</strong> as a draft. Press <strong>Continue</strong> to finish it later.`;
+      mineNotice=isEmptyDraft(e)?"":`Saved ✓ <strong>${escapeHtml(e.data.title.trim()||"Your recipe")}</strong> is a draft. Press <strong>Continue</strong> to finish it later.`;
       renderMine();window.scrollTo(0,0);
     };
   }
-  $("myDelete").onclick=()=>{flushEditor(e);deleteMyRecipe(e.id)};
+  $("myDelete").onclick=()=>{flushEditor(e);deleteMyRecipe(e.id,$("myDelete"))};
 }

@@ -6,15 +6,15 @@ const TOUR_STEPS=[
  {title:"Welcome to Weekly Recipes",target:null,
   text:"Every day of the week already has a meal planned, so there's nothing to decide. Each recipe walks you through one step at a time with timers, so there's less to remember while you cook."},
  {title:"Your week",target:"days",
-  text:"Monday to Sunday, with today highlighted. Tap a day to see its meal, or press Next week to plan ahead. If a meal needs soaking or marinating, a reminder shows up here the day before."},
+  text:"Monday to Sunday, with today highlighted. Press a day to see its meal, or press Next week to plan ahead. If a meal needs soaking or marinating, a reminder shows up here the day before."},
  {title:"Cooking",target:"cookBtn",
   text:"Press Cook today's meal when you're ready. First you get everything out, then each step has a timer that beeps when time's up. ← Back to the week keeps your place."},
  {title:"Changing a day's meal",target:"swapBtn",
-  text:"Want something else? Tap the day, then press Pick a different recipe and choose one. Only that date changes, and the rest of your week stays the same."},
+  text:"Want something else? Press the day, then press Pick a different recipe and choose one. Only that date changes, and the rest of your week stays the same."},
  {title:"All recipes",target:"tabCat",
-  text:"Over 200 recipes from around the world. Search, tap a quick chip like Under $3/serving, or open Filters. Press Add to plan on any recipe, then pick the day to put it on."},
+  text:"Over 200 recipes from around the world. Search, press a quick chip like Under $3/serving, or open Filters. Press Add to plan on any recipe, then pick the day to put it on."},
  {title:"Shopping list",target:"tabShop",
-  text:"A list built from your week's meals, sorted by store aisle. Tap Have it for things you already have, add your own items, and save lists for later."},
+  text:"A list built from your week's meals, sorted by store aisle. Press Have it for things you already have, add your own items, and save lists for later."},
  {title:"My recipes",target:"tabMine",
   text:"Write down your own recipes, as short as an ingredient list or with steps and timers. They work everywhere other recipes do."},
  {title:"Swaps and Settings",target:"settingsBtn",
@@ -23,13 +23,13 @@ const TOUR_STEPS=[
 // Optional help for the Shopping list, started from "How do lists work?" on that screen.
 const LIST_TOUR_STEPS=[
  {title:"Pick the days you're shopping for",target:"shopDays",
-  text:"Tick the days you'll cook from your plan. Everything those meals need is added up and sorted by store aisle. Tap Have it for anything already in your kitchen. It moves to Already have at the bottom."},
+  text:"Tick the days you'll cook from your plan. Everything those meals need is added up and sorted by store aisle. Press Have it for anything already in your kitchen. It moves to Already have at the bottom."},
  {title:"Add your own items",target:"addExtraForm",
   text:"Need something that isn't in a recipe, like paper towels? Type it here and press Add. It goes on the same list."},
- {title:"A list that isn't for these meals",target:"newListForm",
-  text:"Shopping for something else? Give it a name and press Start a new list, then add items one at a time. It saves as you go."},
  {title:"Keep it for later",target:"saveListBtn",
-  text:"Press Save this list to keep a copy. Saved lists show at the bottom of this screen, so you can open them in the store."}
+  text:"Press Save this list to keep a copy. Saved lists show at the bottom of this screen, so you can open them in the store."},
+ {title:"A list that isn't for these meals",target:"newListForm",
+  text:"Shopping for something else? Give it a name and press Start a new list, then add items one at a time. It saves as you go."}
 ];
 let tourSteps=TOUR_STEPS,tourStep=0,tourReturnFocus=null;
 function tourSeen(){try{return localStorage.getItem(TOUR_KEY)==="1"}catch(e){return true}}
