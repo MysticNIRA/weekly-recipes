@@ -31,7 +31,7 @@ RECIPES.push(
    {name:"Brown the chicken",desc:"Toss the chicken with ½ tsp salt, the garlic powder, and paprika. Heat the oil in a large deep skillet with a lid over medium-high heat and cook the chicken, stirring once or twice, until browned, 5–6 min. It finishes cooking with the rice.",min:6},
    {name:"Soften the onion and toast the rice",desc:"Add the onion and cook 3 min, then stir in the rice for 1 min so it's coated in oil.",min:4,timer:false},
    {name:"Simmer the rice",desc:"Pour in the broth and the rest of the salt and bring to a boil. Cover, turn the heat to low, and cook without lifting the lid.",min:15},
-   {name:"Steam the broccoli",desc:"Scatter the broccoli over the rice, cover again, and cook until the rice is tender and the broccoli is bright green.",min:5},
+   {name:"Steam the broccoli",desc:"Scatter the broccoli over the rice, cover again, and cook until the rice is tender and the broccoli is bright green. Check one piece of chicken: no pink inside (165°F / 74°C).",min:5},
    {name:"Melt in the cheese",desc:"Turn off the heat. Stir in the milk and cheddar until creamy. Taste for salt.",min:2,timer:false}]},
 
  {id:"stuffed-peppers",title:"Stuffed Bell Peppers",cuisine:"American",diet:["halal","glutenfree"],serves:4,cost:2.50,meal:["dinner"],tags:["oven","rice"],

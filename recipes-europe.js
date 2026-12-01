@@ -98,7 +98,7 @@ RECIPES.push(
    {name:"Brown the chicken",desc:"Heat the oil in a paella pan or your widest skillet over medium-high heat. Season the chicken with ½ tsp salt and brown 6 min. Add the pepper and green beans for 3 min.",min:9},
    {name:"Make the sofrito",desc:"Add the garlic for 1 min, then the grated tomato and paprika. Cook 3 min until thick.",min:4,timer:false},
    {name:"Add rice and broth",desc:"Stir in the rice to coat it, then pour in the hot broth, saffron water, and 1 tsp salt. Stir once to spread the rice evenly. From now on, don't stir.",min:3,timer:false},
-   {name:"Simmer",desc:"Simmer over medium heat 10 min, then lower to medium-low. Scatter the peas (and shrimp) on top and cook 8 min more, until the liquid is absorbed and the rice is just tender.",min:18},
+   {name:"Simmer",desc:"Simmer over medium heat 10 min, then lower to medium-low. Scatter the peas (and shrimp) on top and cook 8 min more, until the liquid is absorbed and the rice is just tender. Check one piece of chicken: no pink inside (165°F / 74°C).",min:18},
    {name:"Make the socarrat",desc:"Turn the heat up to medium-high for 1–2 min until you hear crackling and smell toasting (not burning). Take off the heat, cover with a towel, rest 5 min, and serve with lemon.",min:7}]},
  {id:"gazpacho",title:"Gazpacho",cuisine:"Spanish",diet:["vegan","vegetarian","halal"],serves:4,cost:1.50,meal:["lunch","side"],tags:["soup"],
   desc:"A chilled Andalusian summer soup of ripe tomatoes, cucumber, pepper, garlic, olive oil, and sherry vinegar, blended silky smooth. Refreshing, tangy, and no cooking at all. Best with the ripest tomatoes you can find.",

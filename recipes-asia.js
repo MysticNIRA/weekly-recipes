@@ -65,7 +65,7 @@ RECIPES.push(
    {name:"Brown the chicken and onions",desc:"Heat the oil in a large pot over medium-high heat. Brown the chicken 5 min. Add the onions and cook 8 min until soft and starting to brown.",min:13},
    {name:"Simmer the vegetables",desc:"Add the carrots, potatoes, broth, and grated apple. Bring to a boil, skim off any foam, then simmer 15 min until the vegetables are tender.",min:15},
    {name:"Make the roux",desc:"While that simmers, melt the butter in a small pan over medium-low heat. Stir in the flour and cook, stirring constantly, until light brown, about 6 min. Stir in the curry powder and garam masala for 30 seconds and take off the heat. It will be a thick paste.",min:7},
-   {name:"Thicken the curry",desc:"Turn the pot off. Stir in a ladle of the broth into the roux until smooth, then stir it all into the pot. Add the ketchup, soy sauce, sugar, and salt, and simmer on low 10 min, stirring so it doesn't stick, until thick and glossy.",min:10},
+   {name:"Thicken the curry",desc:"Turn the pot off. Stir in a ladle of the broth into the roux until smooth, then stir it all into the pot. Add the ketchup, soy sauce, sugar, and salt, and simmer on low 10 min, stirring so it doesn't stick, until thick and glossy. Check one piece of chicken: no pink inside (165°F / 74°C).",min:10},
    {name:"Serve",desc:"Serve over rice, with pickles on the side. It's even better the next day.",min:2,timer:false}]},
  {id:"shoyu-ramen",title:"Easy Shoyu Ramen",cuisine:"Japanese",diet:["halal"],serves:2,cost:2.75,meal:["dinner","lunch"],tags:["soup","noodles"],
   desc:"A quick home version of Tokyo-style ramen: springy noodles in a clear, savory soy-chicken broth boosted with garlic, ginger, and sesame, topped with jammy soft-boiled eggs, chicken, green onion, and nori.",
@@ -83,7 +83,7 @@ RECIPES.push(
   steps:[
    {name:"Char the onion and ginger",desc:"Set the onion and ginger cut-side down in a dry skillet over high heat (or directly on a gas flame) and char until blackened in spots, about 6 min. This gives phở its deep, sweet flavor.",min:6},
    {name:"Toast the spices",desc:"In a large pot over medium heat, toast the star anise, cinnamon, cloves, and coriander 2 min until fragrant.",min:2,timer:false},
-   {name:"Simmer the broth",desc:"Add the water, chicken, onion, and ginger. Bring to a boil, skim off the foam, then simmer gently, uncovered, 40 min. Keep it at a lazy bubble for a clear broth.",min:40},
+   {name:"Simmer the broth",desc:"Add the water, chicken, onion, and ginger. Bring to a boil, skim off the foam, then simmer gently, uncovered, 40 min. Keep it at a lazy bubble for a clear broth. Check one piece of chicken: no pink inside (165°F / 74°C).",min:40},
    {name:"Shred and season",desc:"Lift out the chicken, shred the meat, and throw away the bones and skin. Strain the broth, then stir in the fish sauce, sugar, and salt. Taste: it should be well seasoned. Meanwhile soak or cook the noodles per the package and drain.",min:10,timer:false},
    {name:"Assemble",desc:"Divide the noodles and chicken among big bowls and ladle the boiling broth over. Serve the herbs, sprouts, lime, chile, and sauces at the table so everyone adds their own.",min:3,timer:false}]},
  {id:"goi-cuon",title:"Gỏi Cuốn (Fresh Spring Rolls)",cuisine:"Vietnamese",diet:["halal"],seafood:true,serves:4,cost:2.50,meal:["lunch","snack"],tags:["wrap","salad"],
@@ -142,7 +142,7 @@ RECIPES.push(
   ingredients:["1.2 kg (2½ lb) bone-in chicken pieces (halal-certified to keep it halal)","10 cups (2.4 L) water","Spice paste: 4 shallots, 4 garlic cloves, 5 cm (2 in) ginger, 1 tsp ground turmeric, 1 tsp ground coriander, 4 macadamia nuts or cashews, blended with 2 tbsp oil","2 stalks lemongrass, smashed","4 makrut lime leaves (or zest of 1 lime)","2 tsp salt","100 g (3½ oz) glass noodles","3 hard-boiled eggs, halved","2 cups bean sprouts","Fried shallots, celery leaves, lime wedges, and sambal, to serve"],
   steps:[
    {name:"Fry the spice paste",desc:"Heat a large pot over medium heat and fry the spice paste, stirring, until fragrant and darker, about 5 min.",min:5},
-   {name:"Simmer",desc:"Add the water, chicken, lemongrass, lime leaves, and salt. Bring to a boil, skim, and simmer 35 min until the chicken is tender.",min:35},
+   {name:"Simmer",desc:"Add the water, chicken, lemongrass, lime leaves, and salt. Bring to a boil, skim, and simmer 35 min until the chicken is tender. Check one piece of chicken: no pink inside (165°F / 74°C).",min:35},
    {name:"Shred and prep",desc:"Lift out the chicken and shred it. Soak the glass noodles in hot water 5 min and drain. Blanch the bean sprouts in the broth for 30 seconds.",min:8,timer:false},
    {name:"Assemble",desc:"Put noodles, bean sprouts, chicken, and egg halves into bowls. Ladle the hot broth over and top with fried shallots and celery leaves. Serve with lime and sambal.",min:3,timer:false}]},
  {id:"beef-rendang",title:"Beef Rendang",cuisine:"Indonesian",diet:["halal","glutenfree"],serves:6,cost:3.75,meal:["dinner"],tags:["curry","stew"],
@@ -174,7 +174,7 @@ RECIPES.push(
   pantry:["canton noodles","chicken","shrimp","cabbage","carrots","snow peas","onion","garlic","soy sauce","oyster sauce","broth","lemon"],
   ingredients:["450 g (1 lb) pancit canton (dried wheat noodles; or lo mein)","2 tbsp oil","1 onion, sliced","4 garlic cloves, minced","340 g (12 oz) chicken breast, thinly sliced (halal-certified to keep it halal)","225 g (8 oz) shrimp, peeled","1 carrot, julienned","2 cups shredded cabbage","1 cup snow peas","3 cups (720 ml) chicken broth","3 tbsp soy sauce","2 tbsp oyster sauce","Calamansi or lemon wedges, to serve"],
   steps:[
-   {name:"Cook the chicken and shrimp",desc:"Heat the oil in a wok or large pan over medium-high heat. Cook the onion and garlic 2 min, then the chicken 4 min. Add the shrimp for 2 min until pink. Move it all to a plate.",min:8,timer:false},
+   {name:"Cook the chicken and shrimp",desc:"Heat the oil in a wok or large pan over medium-high heat. Cook the onion and garlic 2 min, then the chicken 4 min. Add the shrimp for 2 min until pink. Move it all to a plate. Check one piece of chicken: no pink inside (165°F / 74°C).",min:8,timer:false},
    {name:"Cook the vegetables",desc:"Stir-fry the carrot, cabbage, and snow peas 2 min until bright but crisp. Add to the plate.",min:2,timer:false},
    {name:"Cook the noodles in the sauce",desc:"Pour the broth, soy sauce, and oyster sauce into the pan and bring to a boil. Add the dry noodles and toss constantly until they soak up nearly all the liquid and are tender, 4–5 min.",min:5,timer:false},
    {name:"Toss and serve",desc:"Add everything back and toss 1 min. Serve with calamansi or lemon to squeeze over.",min:2,timer:false}]},
@@ -194,7 +194,7 @@ RECIPES.push(
   steps:[
    {name:"Sauté the aromatics",desc:"Heat the oil in a pot over medium heat. Cook the onion, garlic, and ginger 3 min until fragrant.",min:3,timer:false},
    {name:"Sear the chicken",desc:"Add the chicken and fish sauce and cook, turning, 5 min until the chicken is lightly colored outside.",min:5},
-   {name:"Simmer",desc:"Add the water, bring to a boil, skim, and simmer covered 25 min.",min:25},
+   {name:"Simmer",desc:"Add the water, bring to a boil, skim, and simmer covered 25 min. Check one piece of chicken: no pink inside (165°F / 74°C).",min:25},
    {name:"Add the vegetables",desc:"Add the papaya or chayote and simmer 8 min until tender (zucchini needs only 4).",min:8},
    {name:"Finish",desc:"Turn off the heat, stir in the greens to wilt, and season with salt, pepper, and fish sauce. Serve with rice.",min:1,timer:false}]},
  {id:"chicken-biryani",title:"Chicken Biryani",cuisine:"Pakistani",diet:["halal","glutenfree"],serves:6,cost:2.50,meal:["dinner"],tags:["rice","onepot"],
@@ -204,7 +204,7 @@ RECIPES.push(
   steps:[
    {name:"Marinate the chicken",desc:"Mix the chicken with the yogurt, ginger-garlic paste, chili powder, turmeric, garam masala, and 2 tsp salt. Marinate 30 min while you soak the rice.",min:30,prep:true},
    {name:"Fry the onions",desc:"Heat the oil in a large heavy pot over medium-high heat. Fry the onions, stirring, until deep golden brown, 15 min. Take out half for the layers.",min:15},
-   {name:"Cook the masala",desc:"Add the tomatoes and green chiles to the remaining onions and cook 5 min until soft. Add the chicken and its marinade and cook covered on medium 20 min, stirring now and then, until the chicken is tender and the sauce is thick.",min:25},
+   {name:"Cook the masala",desc:"Add the tomatoes and green chiles to the remaining onions and cook 5 min until soft. Add the chicken and its marinade and cook covered on medium 20 min, stirring now and then, until the chicken is tender and the sauce is thick. Check one piece of chicken: no pink inside (165°F / 74°C).",min:25},
    {name:"Parboil the rice",desc:"While the chicken cooks, boil a big pot of water with the whole spices and 1 tbsp salt. Add the drained rice and boil 5–6 min, until it's about 70% cooked (it should break with a firm center). Drain.",min:10},
    {name:"Layer and steam",desc:"Spread the rice over the chicken. Top with the saved onions, mint, cilantro, the saffron milk, and lemon juice. Cover tightly (seal with foil under the lid) and cook on the lowest heat 20 min.",min:20},
    {name:"Serve",desc:"Rest 5 min, then gently mix from the bottom so each plate gets rice and chicken. Serve with raita (yogurt with cucumber).",min:5}]},

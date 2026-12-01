@@ -368,7 +368,7 @@ const RECIPES=[
   steps:[
    {name:"Marinate",desc:"Combine the chicken, soy sauce, garlic, bay leaves, and peppercorns in a bowl. Marinate 20 min (or overnight in the fridge).",min:20,prep:true},
    {name:"Brown the chicken",desc:"Lift the chicken out of the marinade (keep the marinade) and pat it dry. Heat the oil in a heavy pot over medium-high heat and brown the chicken skin-side down for 5 min until golden.",min:8},
-   {name:"Braise",desc:"Pour in the marinade, vinegar, and water. Let it bubble 2–3 min without stirring; Filipino cooks say this mellows the sharp vinegar. Then cover and simmer on low 30 min, turning the chicken once.",min:32},
+   {name:"Braise",desc:"Pour in the marinade, vinegar, and water. Let it bubble 2–3 min without stirring; Filipino cooks say this mellows the sharp vinegar. Then cover and simmer on low 30 min, turning the chicken once. Check one piece of chicken: no pink inside (165°F / 74°C).",min:32},
    {name:"Reduce to a glaze",desc:"Uncover, stir in the sugar, and raise the heat to medium-high. Simmer 8–10 min, spooning the sauce over the chicken, until it reduces to a glossy, dark glaze (about ½ cup). For extra-crispy skin, slide the chicken under the broiler for 3 min. Serve over rice with plenty of sauce and green onions.",min:10}]},
  {id:"japchae",title:"Japchae (Glass Noodle Stir-Fry)",cuisine:"Korean",diet:["vegan","vegetarian","halal"],serves:4,cost:2.25,meal:["dinner","side"],tags:["noodles","stirfry"],
   desc:"A Korean celebration dish of chewy, glassy noodles made from sweet potato starch, stir-fried with colorful vegetables, mushrooms, and spinach in a sweet soy and sesame sauce. Served warm or at room temperature.",
