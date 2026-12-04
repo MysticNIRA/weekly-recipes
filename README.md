@@ -11,5 +11,6 @@ Copyright (C) 2026 Markeese. This app is free software under the GNU General Pub
 version 3 or later: you may use, change, and share it, as long as what you share stays under
 the same license and keeps this notice. See LICENSE.
 
-The app icon comes from IconScout (https://iconscout.com/free-icon/free-cooking-icon_2037516)
-and keeps its own terms; it is not covered by this license.
+The app icon is "Cooking icon" by Kerismaker Studio on IconScout
+(https://iconscout.com/free-icon/free-cooking-icon_2037516, https://iconscout.com/contributors/kerismaker).
+It keeps its own terms and is not covered by this license.
