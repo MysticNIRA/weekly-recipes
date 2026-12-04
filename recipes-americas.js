@@ -169,7 +169,7 @@ RECIPES.push(
   ingredients:["2 tbsp olive oil","1 onion, diced","1 green bell pepper, diced","4 garlic cloves, minced","680 g (1½ lb) ground beef (halal-certified to keep it halal)","1½ tsp ground cumin","1 tsp dried oregano","1 tsp salt","1 can (225 g / 8 oz) tomato sauce","½ cup (120 ml) water","1 potato, cut into 1 cm (½ in) cubes","⅓ cup green olives, sliced","¼ cup raisins","Cooked white rice, to serve"],
   steps:[
    {name:"Cook the sofrito",desc:"Heat the oil in a large skillet over medium heat. Cook the onion and pepper 6 min until soft, then add the garlic for 1 min.",min:7},
-   {name:"Brown the beef",desc:"Turn the heat to medium-high, add the beef, and cook, breaking it up, until browned, 6 min. Stir in the cumin, oregano, and salt.",min:6},
+   {name:"Brown the beef",desc:"Turn the heat to medium-high, add the beef, and cook, breaking it up, until browned with no pink left (160°F / 71°C), 6 min. Stir in the cumin, oregano, and salt.",min:6},
    {name:"Simmer",desc:"Add the tomato sauce, water, potato, olives, and raisins. Cover and simmer until the potatoes are tender, about 15 min, stirring now and then.",min:15},
    {name:"Serve",desc:"Taste for salt and serve over white rice, with black beans or a fried egg on top if you like.",min:2,timer:false}]},
  {id:"cuban-sandwich",title:"Cuban Sandwich (Cubano)",cuisine:"Cuban",diet:[],serves:4,cost:3.25,meal:["lunch"],tags:["sandwich"],

@@ -68,6 +68,7 @@ const FOODS=[
  ["tostadas","tostada",480,1.20,0,12],
  ["tortillas","tortilla",300,0.80,0,45],
  ["pizza dough","pizza dough|biscuit dough|refrigerated biscuits",260,0.50,0,55],
+ ["phyllo","phyllo|filo",299,1.10,0,19],
  ["pie crust","pie crust|pastry",450,0.80,0,230],
  ["crackers","cracker|saltine",420,0.90,0,3],
  ["french fries","fries",150,0.40,100,0],
@@ -139,6 +140,7 @@ const FOODS=[
  ["eggplant","eggplant|aubergine",25,0.40,82,450],
  ["mushrooms","mushroom",22,0.80,70,18],
  ["peas","\\bpeas",81,0.40,145,0],
+ ["hominy","hominy",72,0.35,165,0],
  ["corn","\\bcorn\\b",86,0.40,150,100],
  ["okra","okra",33,0.80,100,12],
  ["yuca","yuca|cassava",160,0.40,206,400],
@@ -161,6 +163,7 @@ const FOODS=[
  ["dates","dates?\\b",282,1.20,150,24],
  ["olives","olive",115,1.20,135,4],
  ["nuts","almond|walnut|cashew|peanut|pecan|pistachio|nuts|seeds",600,1.60,140,0],
+ ["grated coconut","grated coconut|desiccated coconut|shredded coconut|coconut flakes",450,1.20,80,0],
  ["fresh herbs","cilantro|parsley|basil|mint|dill|herbs",25,1.50,16,50],
  ["vegetables","vegetables?|veggies",35,0.40,120,0]
 ].map(([name,pattern,kcal,price,cup,each])=>({name,re:new RegExp(pattern,"i"),all:new RegExp(pattern,"gi"),kcal,price,cup,each}));
