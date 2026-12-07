@@ -124,7 +124,7 @@ function savedListsHtml(){
 }
 // Copies to the clipboard, or shows the text to copy by hand where the browser won't allow it.
 function copyListText(text){
-  const shown=()=>{shopNotice=`Copy this text:<textarea class="copy-box" readonly rows="8">${escapeHtml(text)}</textarea>`;renderShop()};
+  const shown=()=>{shopNotice=`Copy this text:<textarea class="copy-box" readonly rows="8" aria-label="Shopping list to copy">${escapeHtml(text)}</textarea>`;renderShop()};
   if(!navigator.clipboard)return shown();
   navigator.clipboard.writeText(text).then(()=>{shopNotice="Copied! Paste it into a message or notes app.";renderShop()},shown);
 }

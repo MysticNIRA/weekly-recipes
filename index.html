@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
-:root{--bg:#faf7f2;--card:#fff;--accent:#b14f22;--accent-ink:#fff;--line:#e6ddd2;--text:#3a332c;--muted:#7a7064;--ok:#4f804f;--soft:#f3ede4;--note:#fbf0e4;
+:root{--bg:#faf7f2;--card:#fff;--accent:#b14f22;--accent-ink:#fff;--line:#e6ddd2;--text:#3a332c;--muted:#6e655a;--ok:#437343;--soft:#f3ede4;--note:#fbf0e4;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--card:#272320;--accent:#e07b53;--accent-ink:#1d1a17;--line:#3b352f;--text:#ece5dc;--muted:#a89d90;--ok:#86b886;--soft:#312c27;--note:#382c22;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1d1a17;--card:#272320;--accent:#e07b53;--accent-ink:#1d1a17;--line:#3b352f;--text:#ece5dc;--muted:#a89d90;--ok:#86b886;--soft:#312c27;--note:#382c22;color-scheme:dark}
@@ -39,6 +39,11 @@ h1{font-size:20px;margin:0}
   .tab-icon{display:block;font-size:20px;line-height:1}
   .tabs:has(.tour-target){z-index:51}
   .tour.top{align-items:flex-start}
+  /* Fingers need about 44px to hit a control reliably, more so with busy or wet hands while cooking. */
+  .btn,.chips button,.link.screen-back{min-height:44px}
+  .settings-section .settings-row{min-height:44px}
+  /* Text links get a taller invisible hit area; the negative margin keeps the text where it was. */
+  .link:not(.screen-back){padding:13px 0;margin:-13px 0}
 }
 .days{margin-bottom:16px}
 .days-hint{font-size:13px;color:var(--muted);margin:0 0 6px}
@@ -96,6 +101,7 @@ details.ingr li{margin:3px 0}
 .bar span{display:block;height:100%;background:var(--accent);transition:width .3s}
 .step-box{border:1px solid var(--line);border-radius:8px;padding:16px}
 .step-name{font-weight:600;font-size:16px;margin-bottom:6px}
+.up-next{font-size:14px;color:var(--muted);margin:0 0 8px}
 .step-desc{font-size:15px;margin:0 0 12px;max-width:68ch}
 .timer{font-size:34px;font-weight:700;color:var(--accent);margin-bottom:6px;font-variant-numeric:tabular-nums}
 .timer.grace{color:var(--muted)}
@@ -1338,11 +1344,11 @@ async function updateWakeLock(){
 document.addEventListener("visibilitychange",updateWakeLock);
 $("keepAwakeChk").onchange=e=>{settings.keepAwake=e.target.checked;saveSettings();updateWakeLock()};
 /* ---------- accessibility ---------- */
-/* [accent, ok] colors for each color mode. Red-green mode uses orange vs blue (the Okabe–Ito
-   colorblind-safe pair); blue-yellow mode uses red vs teal. HC variants are for high contrast. */
+/* [accent, ok] colors for each color mode. Red-green mode uses orange vs blue (from the Okabe–Ito
+   colorblind-safe pair, darkened to pass 4.5:1); blue-yellow mode uses red vs teal. HC variants are for high contrast. */
 const MODE_COLORS={
-  default:{light:["#b14f22","#4f804f"],dark:["#e07b53","#86b886"],lightHC:["#9a3f1c","#2e5e2e"],darkHC:["#ff9a70","#a8e0a8"]},
-  rg:{light:["#b34f00","#0072b2"],dark:["#f0a050","#56b4e9"],lightHC:["#8a3d00","#004f80"],darkHC:["#ffb870","#8fd0ff"]},
+  default:{light:["#b14f22","#437343"],dark:["#e07b53","#86b886"],lightHC:["#9a3f1c","#2e5e2e"],darkHC:["#ff9a70","#a8e0a8"]},
+  rg:{light:["#b34f00","#006cab"],dark:["#f0a050","#56b4e9"],lightHC:["#8a3d00","#004f80"],darkHC:["#ffb870","#8fd0ff"]},
   by:{light:["#c0283c","#00756f"],dark:["#f06878","#4fc3b0"],lightHC:["#9c1b2e","#00544d"],darkHC:["#ff8a95","#7fe0d0"]}
 };
 const HIGH_CONTRAST={
@@ -1551,6 +1557,16 @@ const stepBodyHtml=(r,st)=>`
           <p class="step-desc">${st.desc}</p>
           ${st.by?`<p class="step-choice">${stepChoiceText(r,st)} (${stepMin(r,stepIdx)} min). Change it below.</p>`:""}
           ${stepNotesHtml(st)}`;
+
+// One quiet line just above the step's buttons naming the next step, so the cook can get ready for it
+// without skipping ahead.
+function upNextText(r){
+  const next=r.steps[stepIdx+1];
+  if(!next)return "Up next: you're done, time to tidy up.";
+  const min=stepMin(r,stepIdx+1);
+  return `Up next: ${next.name}${min?` · about ${min} min`:""}`;
+}
+const upNextHtml=r=>`<p class="up-next">${upNextText(r)}</p>`;
 
 // Short timers for times a step repeats, like "3 min per side" or frying "in batches ... 4–5 min".
 // Ranges use the shorter time, so the cook checks before anything burns.
@@ -1816,6 +1832,7 @@ function renderRecipe(){
         <div class="progress"><span>Step ${stepIdx+1} of ${r.steps.length} · ${st.prep?`prep ahead · ${stepPrepText(st)}`:stepMin(r,stepIdx)?`about ${stepMin(r,stepIdx)} min${settings.skipTimers?"":" · no timer needed"}`:"no timer"}</span>${settings.skipTimers?"":`<span id="leftTxt">${progressText()}</span>`}</div>
         <div class="step-box">${stepBodyHtml(r,st)}
           ${checkInHtml(r)}
+          ${upNextHtml(r)}
           <div class="controls"><button class="btn" id="skipBtn">${DONE_LABEL}</button>${quickTimerHtml(st)}${readButtonHtml("readStepBtn","Read step")}</div>
         </div>`;
       $("skipBtn").onclick=completeStep;
@@ -1826,6 +1843,7 @@ function renderRecipe(){
         <div class="step-box">${stepBodyHtml(r,st)}
           <div class="timer ${phase==="grace"?"grace":""}" id="timerDisp" aria-live="off">${fmt(secLeft)}</div>
           ${phase==="grace"?`<p class="grace-note">Time's up. Take up to 2 more minutes if you need them, then press <strong>${DONE_LABEL}</strong>. The next step starts on its own when this runs out.</p>`:""}
+          ${upNextHtml(r)}
           <div class="controls">
             <button class="btn" id="startBtn">${running?"Pause":(secLeft===stepMin(r,stepIdx)*60&&phase==="task"?"Start timer":"Resume")}</button>
             <button class="btn secondary" id="skipBtn">${DONE_LABEL}</button>
