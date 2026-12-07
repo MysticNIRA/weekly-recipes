@@ -2,7 +2,7 @@
    aren't already. Only realistic versions are listed; dishes built around one ingredient
    (steak, boiled eggs) are left out. Keys: halal, vegetarian, vegan, glutenfree. Gluten-free
    versions are left out for doughs that need stretchy wheat gluten (scallion pancakes, tequeños,
-   varenyky). */
+   varenyky, msemen, lángos, chapati). */
 const DIET_NOTES={
  "garlic-pasta":{vegan:"Use olive oil or vegan butter instead of butter, and nutritional yeast or vegan parmesan instead of parmesan.",glutenfree:"Use gluten-free pasta and cook it as the package says; check it a minute early, since it turns soft quickly."},
  "sheet-chicken":{vegetarian:"Use 2 cans of chickpeas (drained and patted dry) and 1 block of extra-firm tofu in cubes instead of the chicken. Roast 25–30 min, until crisp at the edges.",vegan:"Same as vegetarian; the rest of the recipe is already vegan."},
@@ -250,5 +250,27 @@ const DIET_NOTES={
  "nihari":{glutenfree:"Thicken with ⅓ cup rice flour or chickpea flour instead of wheat flour, and serve with rice instead of naan."},
  "strogonoff-de-frango":{vegetarian:"Use 450 g (1 lb) extra mushrooms and 1 can of chickpeas instead of chicken.",vegan:"Same as vegetarian, with oil instead of butter and coconut cream instead of cream."},
  "chicken-kyiv":{vegetarian:"Use thick slices of eggplant or celery root, breaded the same way, with the herb butter melted over the top; bake 20 min.",glutenfree:"Use a 1:1 gluten-free flour blend and gluten-free panko or crushed rice cereal."},
+ "quesadilla-salvadorena":{glutenfree:"Use 2 cups (320 g) rice flour and no wheat flour; many Salvadoran bakers make it that way."},
+ "chicharron-de-pollo":{glutenfree:"Use rice flour or cornstarch instead of all-purpose flour."},
+ "legim":{vegetarian:"Leave out the beef: start at Add the vegetables with the onion, tomato paste, and water, and stir in a can of kidney beans with the spinach.",vegan:"Same as vegetarian."},
+ "konigsberger-klopse":{glutenfree:"Use gluten-free bread in the meatballs and 2 tbsp cornstarch mixed with cold water instead of the flour; whisk it into the simmering broth."},
+ "irish-seafood-chowder":{glutenfree:"Leave out the flour and stir in 1½ tbsp cornstarch mixed with the milk when you add the fish."},
+ "kopytka":{glutenfree:"Use a 1:1 gluten-free flour blend; the dough is softer, so dust well and handle gently."},
+ "roz-bel-laban":{vegan:"Use oat or coconut milk instead of milk."},
+ "ghana-egg-stew":{vegan:"Crumble 1 block of firm tofu with ½ tsp turmeric instead of the eggs and stir until hot."},
+ "shorwa":{vegetarian:"Use vegetable broth instead of water and beef, add a second can of chickpeas and ½ cup red lentils with the potatoes.",vegan:"Same as vegetarian."},
+ "ayam-masak-merah":{vegetarian:"Make telur masak merah: use 8 hard-boiled eggs, peeled and fried until blistered, instead of the chicken, and simmer them in the sauce 5 min."},
+ "chicken-kottu":{vegetarian:"Use extra eggs or cubes of paneer or firm tofu instead of the chicken, and vegetable broth.",glutenfree:"Use gluten-free flatbreads, or thin rice noodles in place of the roti."},
+ "dan-bing":{glutenfree:"Use a 1:1 gluten-free flour blend and tamari or a gluten-free soy sauce."},
+ "changua":{glutenfree:"Use gluten-free bread, or leave the bread out and serve with arepas."},
+ "linsensuppe":{vegetarian:"Use vegetable broth and leave out the sausage, or use vegetarian sausages added at the end.",vegan:"Same as vegetarian.",glutenfree:"Use sausages and broth labeled gluten-free; the rest is already gluten-free."},
+ "irish-apple-cake":{glutenfree:"Use a 1:1 gluten-free flour blend."},
+ "rakott-krumpli":{vegetarian:"Leave out the sausage and add 250 g (½ lb) mushrooms, sliced and browned in butter, between the layers.",glutenfree:"Use a smoked sausage labeled gluten-free; the rest is already gluten-free."},
+ "zapiekanka":{glutenfree:"Use gluten-free baguettes or gluten-free sandwich rolls."},
+ "macarona-bechamel":{vegetarian:"Use 2 cans of brown lentils, drained, instead of the beef; simmer them in the sauce 5 min.",glutenfree:"Use gluten-free penne and a 1:1 gluten-free flour blend in the béchamel."},
+ "okro-stew":{vegetarian:"Use 2 cans of black-eyed peas or 450 g (1 lb) mushrooms instead of the beef, and simmer them in the sauce 10 min instead of 45.",vegan:"Same as vegetarian."},
+ "chicken-qorma":{vegetarian:"Use 2 cans of chickpeas or 450 g (1 lb) paneer cubes instead of the chicken; simmer 10 min."},
+ "hainanese-chicken-rice":{glutenfree:"Use tamari or a soy sauce labeled gluten-free."},
+ "taiwanese-sesame-noodles":{vegan:"Use egg-free noodles; the sauce is already vegan.",glutenfree:"Use rice noodles and tamari or a soy sauce labeled gluten-free."},
 };
 for(const [id,notes] of Object.entries(DIET_NOTES))RECIPES.find(r=>r.id===id).dietNotes=notes;
