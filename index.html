@@ -123,6 +123,10 @@ details.ingr li{margin:3px 0}
 .screen-row-go{font-size:22px;color:var(--muted)}
 .settings-install{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .settings-note{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+#saveBackupBtn,#restoreBackupBtn{margin:4px 8px 12px 0}
+.restore-confirm{border:2px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:12px}
+.restore-confirm p{margin:0 0 10px}
+.restore-confirm .btn{margin:0 8px 4px 0}
 .theme-colors{flex-wrap:wrap}
 .color-swatches{display:flex;flex-wrap:wrap;gap:8px}
 .color-swatch{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--swatch);cursor:pointer;padding:0;color:#fff;font-size:16px;font-weight:700}
@@ -356,6 +360,7 @@ body:has(.own-screen:not([hidden])) .wrap{max-width:980px}
           <button class="screen-row" data-cat="a11y"><span class="screen-row-icon" aria-hidden="true">♿</span><span><strong>Accessibility</strong><small id="sumA11y"></small></span><span class="screen-row-go" aria-hidden="true">›</span></button>
           <button class="screen-row" data-cat="meals"><span class="screen-row-icon" aria-hidden="true">🥗</span><span><strong>Meals &amp; planning</strong><small id="sumMeals"></small></span><span class="screen-row-go" aria-hidden="true">›</span></button>
           <button class="screen-row" data-cat="cooking"><span class="screen-row-icon" aria-hidden="true">⏱️</span><span><strong>While cooking</strong><small id="sumCooking"></small></span><span class="screen-row-go" aria-hidden="true">›</span></button>
+          <button class="screen-row" data-cat="backup"><span class="screen-row-icon" aria-hidden="true">💾</span><span><strong>Backup</strong><small>Save or restore everything</small></span><span class="screen-row-go" aria-hidden="true">›</span></button>
           <button class="screen-row" data-cat="help"><span class="screen-row-icon" aria-hidden="true">❓</span><span><strong>Help</strong><small>Welcome tour, credits</small></span><span class="screen-row-go" aria-hidden="true">›</span></button>
         </nav>
         <section class="settings-install" aria-labelledby="installHead">
@@ -402,6 +407,18 @@ body:has(.own-screen:not([hidden])) .wrap{max-width:980px}
         <label class="settings-row"><input type="checkbox" id="checkInChk"> Soft chime if an untimed step runs long</label>
         <label class="settings-row"><input type="checkbox" id="keepAwakeChk"> Keep the screen on</label>
         <p class="settings-note" id="keepAwakeNote" hidden></p>
+      </section>
+      <section class="settings-section screen-page" data-cat="backup" data-title="Backup" hidden>
+        <p class="settings-note">Everything is saved only in this browser. Save a backup file to keep a copy, or to move to another phone or browser.</p>
+        <button class="btn" id="saveBackupBtn">Save a backup</button>
+        <button class="btn secondary" id="restoreBackupBtn">Restore from a backup</button>
+        <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+        <div class="restore-confirm" id="restoreConfirm" role="alertdialog" aria-labelledby="restoreConfirmText" hidden>
+          <p id="restoreConfirmText"></p>
+          <button class="btn" id="restoreYesBtn">Replace everything</button>
+          <button class="btn secondary" id="restoreNoBtn">Cancel</button>
+        </div>
+        <p class="settings-note" id="backupStatus" role="status"></p>
       </section>
       <section class="settings-section screen-page" data-cat="help" data-title="Help" hidden>
         <button class="btn secondary" id="replayTourBtn">Show the welcome tour again</button>
@@ -450,6 +467,7 @@ body:has(.own-screen:not([hidden])) .wrap{max-width:980px}
 <script src="notes.js"></script>
 <script src="plan-dates.js"></script>
 <script src="install.js"></script>
+<script src="backup.js"></script>
 <script>
 /* Common ingredient swaps, grouped by food category. `match` finds the ingredient lines a swap
    applies to. Each swap has one or more replacement `options`; `save` is a rough per-serving
@@ -2453,6 +2471,7 @@ updateWakeLock();
 $("replayTourBtn").onclick=()=>{$("settingsPanel").hidden=true;$("settingsBtn").setAttribute("aria-expanded","false");startTour()};
 maybeStartTour();
 setupInstall();
+setupBackup();
 // Some browsers only grant the wake lock after the user interacts with the page.
 document.addEventListener("click",updateWakeLock,{once:true});
 </script>
