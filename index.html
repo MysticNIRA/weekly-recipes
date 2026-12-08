@@ -477,6 +477,7 @@ body:has(.own-screen:not([hidden])) .wrap{max-width:980px}
 <script src="plan-dates.js"></script>
 <script src="install.js"></script>
 <script src="backup.js"></script>
+<script src="back-button.js"></script>
 <script>
 /* Common ingredient swaps, grouped by food category. `match` finds the ingredient lines a swap
    applies to. Each swap has one or more replacement `options`; `save` is a rough per-serving
@@ -2492,6 +2493,7 @@ updateWakeLock();
 $("replayTourBtn").onclick=()=>{$("settingsPanel").hidden=true;$("settingsBtn").setAttribute("aria-expanded","false");startTour()};
 maybeStartTour();
 setupInstall();
+setupBackButton();
 setupBackup();
 // Some browsers only grant the wake lock after the user interacts with the page.
 document.addEventListener("click",updateWakeLock,{once:true});
