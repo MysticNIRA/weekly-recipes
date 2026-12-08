@@ -272,5 +272,15 @@ const DIET_NOTES={
  "chicken-qorma":{vegetarian:"Use 2 cans of chickpeas or 450 g (1 lb) paneer cubes instead of the chicken; simmer 10 min."},
  "hainanese-chicken-rice":{glutenfree:"Use tamari or a soy sauce labeled gluten-free."},
  "taiwanese-sesame-noodles":{vegan:"Use egg-free noodles; the sauce is already vegan.",glutenfree:"Use rice noodles and tamari or a soy sauce labeled gluten-free."},
+ "espaguetis-dominicanos":{vegetarian:"Leave out the salami and add a can of drained red kidney beans with the tomato sauce.",glutenfree:"Use gluten-free spaghetti and a salami or hot dogs labeled gluten-free."},
+ "bauernfruhstuck":{vegetarian:"Leave out the bacon and fry the potatoes in a little more butter, with a sliced bell pepper if you like."},
+ "potato-farls":{glutenfree:"Use a 1:1 gluten-free flour blend; the dough is softer, so pat it out on parchment."},
+ "turos-csusza":{vegetarian:"Leave out the bacon and fry a chopped onion in 2 tbsp butter instead.",glutenfree:"Use gluten-free wide noodles or pasta and a bacon labeled gluten-free."},
+ "pierogi-ruskie":{glutenfree:"Use a 1:1 gluten-free flour blend with xanthan gum for the dough and roll it a little thicker, since it tears more easily."},
+ "molokhia":{vegetarian:"Use vegetable broth and leave out the chicken; serve with fried eggs or chickpeas.",vegan:"Use vegetable broth and oil instead of butter, and leave out the chicken."},
+ "waakye":{vegan:"Leave out the eggs and serve with fried plantains or avocado."},
+ "mandazi":{glutenfree:"Use a 1:1 gluten-free flour blend with xanthan gum; the dough is softer, so pat it out instead of rolling."},
+ "mantu":{vegetarian:"Fill the dumplings with finely chopped mushrooms and onion cooked until dry, or mashed potato with scallions.",glutenfree:"Use gluten-free dumpling wrappers, or skip the wrappers and simmer the filling as small meatballs in the lentil sauce."},
+ "pol-roti":{glutenfree:"Use a 1:1 gluten-free flour blend and make the rotis a little smaller and thicker so they don't crack."},
 };
 for(const [id,notes] of Object.entries(DIET_NOTES))RECIPES.find(r=>r.id===id).dietNotes=notes;

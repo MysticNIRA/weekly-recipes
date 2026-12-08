@@ -114,6 +114,7 @@ const FOODS=[
  ["parmesan","parmesan|pecorino",431,2.80,100,0],
  ["feta","feta|cotija|queso fresco",264,1.80,150,0],
  ["mozzarella","mozzarella",300,1.10,112,0],
+ ["cottage cheese","cottage cheese|farmer.s cheese",98,0.55,225,0],
  ["ricotta","ricotta",174,0.90,246,0],
  ["paneer","paneer",321,1.50,150,0],
  ["cheese","cheese|cheddar|monterey jack|gouda|gruy[eè]re|swiss|provolone|jack",403,1.30,113,21],
