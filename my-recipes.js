@@ -244,7 +244,7 @@ function renderMyEditor(){
   const e=myEntry(editingId),d=e.data;
   const el=$("mineView");
   el.innerHTML=`<div class="card my-editor">
-    <div class="rhead"><h2 class="recipe-title">${e.finished?"Edit recipe":"New recipe"}</h2><span class="recipe-sub" id="mySaveState" role="status">Saved ✓</span></div>
+    <div class="rhead"><h2 class="recipe-title">${e.finished?"Edit recipe":"New recipe"}</h2><span class="recipe-sub" id="mySaveState" role="status">${isEmptyDraft(e)?"":"Saved ✓"}</span></div>
     <p class="recipe-sub">Only the name and ingredients are needed. Fill in as much or as little else as you like. Everything saves as you type, so you can leave and finish later.</p>
     ${mineNotice?`<p class="swapnote" role="status">${mineNotice}</p>`:""}
     <label class="my-field">Recipe name<input type="text" id="myTitle" maxlength="${MY_LIMITS.title}" value="${fieldValue(d.title)}" placeholder="e.g. Grandma's rice and beans"></label>
@@ -330,7 +330,7 @@ function editorChanged(e){
   clearTimeout(saveTimer);
   saveTimer=setTimeout(()=>{
     storeEditor(e);
-    const s=$("mySaveState");if(s)s.textContent="Saved ✓";
+    const s=$("mySaveState");if(s)s.textContent=isEmptyDraft(e)?"":"Saved ✓";// nothing typed yet: nothing to call saved
     updateEditorHints(e);
     if(e.finished){clearTimeout(syncTimer);syncTimer=setTimeout(syncMyRecipes,600)}
   },300);
